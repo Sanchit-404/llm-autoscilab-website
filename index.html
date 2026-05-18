@@ -4,22 +4,22 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>LLM-AutoSciLab: Closed-Loop Scientific Law Discovery</title>
-  <meta name="description" content="LLM-AutoSciLab couples hypothesis generation with hypothesis-conditioned experiment selection and mechanism refinement for closed-loop scientific discovery." />
+  <meta name="description" content="LLM-AutoSciLab couples LLM-guided hypothesis generation with hypothesis-conditioned experiment selection for closed-loop scientific discovery." />
   <meta property="og:title" content="LLM-AutoSciLab: Closed-Loop Scientific Law Discovery via Active Experimentation with LLMs" />
-  <meta property="og:description" content="A closed-loop framework coupling LLM-guided hypothesis generation, hypothesis-conditioned experiment design, and refinement." />
+  <meta property="og:description" content="A closed-loop framework coupling LLM-guided hypothesis generation, hypothesis-conditioned experiment design, and mechanism refinement." />
   <meta property="og:type" content="website" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
-  <link rel="stylesheet" href="static/css/index.css?v=2" />
+  <link rel="stylesheet" href="static/css/index.css?v=3" />
 </head>
 <body>
 
-<!-- ── Sticky Nav ── -->
+<!-- ── Nav ── -->
 <nav class="topnav">
   <div class="topnav-inner">
-    <a class="topnav-brand" href="#">LLM-AutoSciLab</a>
+    <span class="topnav-brand">LLM-AutoSciLab</span>
     <ul class="topnav-links">
       <li><a href="#abstract">Abstract</a></li>
       <li><a href="#method">Method</a></li>
@@ -33,10 +33,7 @@
 <!-- ── Hero ── -->
 <header class="hero">
   <div class="container">
-    <h1>
-      LLM-AutoSciLab: <span>Closed-Loop Scientific Law Discovery</span><br />
-      via Active Experimentation with LLMs
-    </h1>
+    <h1>LLM-AutoSciLab: <em>Closed-Loop Scientific Law Discovery</em><br>via Active Experimentation with LLMs</h1>
     <p class="authors">
       <a href="mailto:sanchit23@vt.edu">Sanchit Kabra</a><sup>1*</sup>&ensp;
       <a href="mailto:nikhilsa@vt.edu">Nikhil Abhyankar</a><sup>1*</sup>&ensp;
@@ -45,74 +42,35 @@
       Chandan K. Reddy<sup>1</sup>
     </p>
     <p class="affiliations">
-      <sup>1</sup>Virginia Tech &emsp; <sup>2</sup>Sandia National Laboratories
-      &emsp; <sup>*</sup>Equal contribution
+      <sup>1</sup>Virginia Tech &emsp; <sup>2</sup>Sandia National Laboratories &emsp; <sup>*</sup>Equal contribution
     </p>
     <div class="btn-group">
-      <a class="btn btn-primary" href="#" target="_blank">
-        <i class="fas fa-file-pdf"></i> Paper
-      </a>
-      <a class="btn btn-outline" href="https://github.com/Sanchit-404/LLMAutoSciLab" target="_blank">
-        <i class="fab fa-github"></i> Code
-      </a>
-      <a class="btn btn-outline" href="#" target="_blank">
-        <i class="fas fa-scroll"></i> arXiv
-      </a>
+      <a class="btn btn-primary" href="#"><i class="fas fa-file-pdf"></i> Paper</a>
+      <a class="btn btn-outline" href="https://github.com/Sanchit-404/LLMAutoSciLab" target="_blank"><i class="fab fa-github"></i> Code</a>
+      <a class="btn btn-outline" href="#"><i class="fas fa-scroll"></i> arXiv</a>
     </div>
   </div>
 </header>
 
-<!-- ── Stats bar ── -->
+<!-- ── Stats ── -->
 <div class="stats-bar">
-  <div class="stat">
-    <div class="number" data-count="67.6">67.6%</div>
-    <div class="label">Newton Symbolic Acc.</div>
-  </div>
-  <div class="stat">
-    <div class="number" data-count="35.1">35.1%</div>
-    <div class="label">Chem Symbolic Acc.</div>
-  </div>
-  <div class="stat">
-    <div class="number" data-count="31.1">31.1%</div>
-    <div class="label">Exact Graph Recovery</div>
-  </div>
-  <div class="stat">
-    <div class="number">2–5×</div>
-    <div class="label">Sample Efficiency Gain</div>
-  </div>
-  <div class="stat">
-    <div class="number" data-count="3">3</div>
-    <div class="label">Benchmarks</div>
-  </div>
+  <div class="stat"><div class="number">67.6%</div><div class="label">Newton Symbolic Acc.</div></div>
+  <div class="stat"><div class="number">35.1%</div><div class="label">Chem Symbolic Acc.</div></div>
+  <div class="stat"><div class="number">31.1%</div><div class="label">Exact Graph Recovery</div></div>
+  <div class="stat"><div class="number">2–5×</div><div class="label">Sample Efficiency Gain</div></div>
+  <div class="stat"><div class="number">3</div><div class="label">Benchmarks</div></div>
 </div>
 
 <!-- ── Abstract ── -->
 <section id="abstract" class="bg-alt">
   <div class="container">
-    <h2 class="section-title fade-in">Abstract</h2>
-    <div class="abstract-box fade-in fade-in-delay-1">
-      Scientific discovery is a closed-loop process where hypotheses guide data acquisition and
-      observations refine the hypothesis space. Yet most approaches reduce discovery to supervised
-      learning over fixed datasets, where limited observations can support multiple plausible
-      mechanisms that fit locally but fail to generalize. Thus, the key challenge is selecting
-      informative observations to resolve uncertainty, shifting the focus from static inference to
-      adaptive data acquisition.
-      <br /><br />
-      To address this, we propose <strong>LLM-AutoSciLab</strong>, a closed-loop framework that
-      couples hypothesis generation with hypothesis-conditioned experiment selection and mechanism
-      refinement. Rather than fitting models to passively collected data, LLM-AutoSciLab iteratively
-      proposes plausible hypotheses, selects informative experiments to distinguish or refine them,
-      and updates its state using the resulting evidence.
-      <br /><br />
-      To evaluate dynamic, closed-loop scientific discovery with active data acquisition, we introduce
-      <strong>ActiveSciBench</strong>, comprising two datasets: (i) ActiveSciBench-Chem (57
-      enzyme-kinetics domains) and (ii) ActiveSciBench-GRN (45 gene-regulatory-network tasks),
-      that model discovery as a budget-constrained process requiring adaptive experiment design,
-      variable selection, and recovery of true mechanisms. Across NewtonBench, ActiveSciBench-Chem,
-      and ActiveSciBench-GRN, LLM-AutoSciLab outperforms prior methods, achieving
-      <strong>67.6%</strong> and <strong>35.1%</strong> symbolic accuracy and
-      <strong>31.1%</strong> exact graph recovery. Moreover, hypothesis-guided experimentation is
-      <strong>2–5× more sample-efficient</strong> than the strongest competing baselines.
+    <h2 class="section-title">Abstract</h2>
+    <div class="abstract-box">
+      Scientific discovery is a closed-loop process where hypotheses guide data acquisition and observations refine the hypothesis space. Yet most approaches reduce discovery to supervised learning over fixed datasets, where limited observations can support multiple plausible mechanisms that fit locally but fail to generalize. Thus, the key challenge is selecting informative observations to resolve uncertainty, shifting the focus from static inference to adaptive data acquisition.
+      <br><br>
+      To address this, we propose <strong>LLM-AutoSciLab</strong>, a closed-loop framework that couples hypothesis generation with hypothesis-conditioned experiment selection and mechanism refinement. Rather than fitting models to passively collected data, LLM-AutoSciLab iteratively proposes plausible hypotheses, selects informative experiments to distinguish or refine them, and updates its state using the resulting evidence.
+      <br><br>
+      To evaluate dynamic, closed-loop scientific discovery with active data acquisition, we introduce <strong>ActiveSciBench</strong>, comprising (i) ActiveSciBench-Chem (57 enzyme-kinetics domains) and (ii) ActiveSciBench-GRN (45 gene-regulatory-network tasks). Across NewtonBench, ActiveSciBench-Chem, and ActiveSciBench-GRN, LLM-AutoSciLab outperforms prior methods, achieving <strong>67.6%</strong> and <strong>35.1%</strong> symbolic accuracy and <strong>31.1%</strong> exact graph recovery. Hypothesis-guided experimentation is <strong>2–5× more sample-efficient</strong> than the strongest competing baselines.
     </div>
   </div>
 </section>
@@ -120,73 +78,39 @@
 <!-- ── Method ── -->
 <section id="method">
   <div class="container">
-    <h2 class="section-title fade-in">Method Overview</h2>
-    <p class="section-subtitle fade-in fade-in-delay-1">
-      LLM-AutoSciLab operates as a three-stage iterative loop that models scientific discovery
-      as active hypothesis-conditioned experiment design rather than passive regression over fixed datasets.
-    </p>
+    <h2 class="section-title">Method Overview</h2>
+    <p class="section-subtitle">LLM-AutoSciLab models scientific discovery as active hypothesis-conditioned experiment design — iteratively generating hypotheses, selecting maximally informative experiments, and refining mechanisms using observed evidence.</p>
 
-    <div class="figure-wrap fade-in fade-in-delay-1">
-      <img src="static/images/method_overview.png" alt="LLM-AutoSciLab method overview: hypothesis generation, experiment selection, and confidence feedback" loading="lazy" />
+    <div class="figure-wrap">
+      <img src="static/images/method_overview.png" alt="LLM-AutoSciLab: hypothesis generation, experiment selection, and confidence feedback loop" loading="lazy" />
     </div>
-    <p class="figure-caption">
-      <strong>Figure 1.</strong> Overview of LLM-AutoSciLab. <strong>(A)</strong> An LLM generates
-      candidate hypotheses from observations and memory. <strong>(B)</strong> Experiments are actively
-      selected in regions of maximal disagreement among competing hypotheses. <strong>(C)</strong>
-      Candidates are iteratively refined via domain-specific optimization, with a bootstrap confidence
-      gate filtering brittle hypotheses and updating memory.
-    </p>
+    <p class="figure-caption"><strong>Figure 1.</strong> Overview of LLM-AutoSciLab. <strong>(A)</strong> An LLM generates candidate hypotheses from observations and memory. <strong>(B)</strong> Experiments are selected in regions of maximal hypothesis disagreement. <strong>(C)</strong> Candidates are refined via domain-specific optimization, with a bootstrap confidence gate filtering brittle hypotheses.</p>
 
     <div class="method-grid">
-      <div class="method-card fade-in">
-        <div class="step">A</div>
+      <div class="method-card">
+        <div class="step-label">Step A</div>
         <h3>Hypothesis Generation</h3>
-        <p>
-          A smaller LLM generates diverse candidate hypotheses conditioned on accumulated observations
-          and memory. A larger LLM synthesizes these into a structured primary hypothesis, alternative
-          mechanisms, and diagnostic search regions — leveraging domain knowledge without premature collapse.
-        </p>
+        <p>A smaller LLM generates diverse candidate hypotheses conditioned on accumulated observations and memory. A larger LLM synthesizes these into a structured primary hypothesis, alternatives, and diagnostic search regions — without premature collapse.</p>
       </div>
-      <div class="method-card fade-in fade-in-delay-1">
-        <div class="step">B</div>
+      <div class="method-card">
+        <div class="step-label">Step B</div>
         <h3>Hypothesis-Conditioned Experiment Selection</h3>
-        <p>
-          Rather than optimizing information gain under a fixed model class, acquisition targets
-          regions of <em>maximal disagreement</em> among competing hypotheses. In Disambiguate mode,
-          experiments separate competing mechanisms; in Refine mode, they improve parameterization of
-          a stable candidate.
-        </p>
+        <p>Acquisition targets regions of <em>maximal disagreement</em> among competing hypotheses. In Disambiguate mode, experiments separate competing mechanisms; in Refine mode, they improve parameterization of a stable candidate.</p>
       </div>
-      <div class="method-card fade-in fade-in-delay-2">
-        <div class="step">C</div>
-        <h3>Hypothesis Optimization &amp; Confidence Feedback</h3>
-        <p>
-          After each experiment, each hypothesis is refit on the augmented dataset. A bootstrap
-          confidence gate filters unstable candidates. The refined mechanism is written back to
-          memory, informing subsequent hypothesis generation and acquisition decisions.
-        </p>
+      <div class="method-card">
+        <div class="step-label">Step C</div>
+        <h3>Optimization &amp; Confidence Feedback</h3>
+        <p>Each hypothesis is refit on the augmented dataset. A bootstrap confidence gate filters unstable candidates. The refined mechanism is written back to memory, informing subsequent hypothesis generation and acquisition.</p>
       </div>
     </div>
 
-    <div class="insights-box fade-in">
-      <h3><i class="fas fa-lightbulb" style="color:var(--accent);"></i> Key Design Choices</h3>
+    <div class="insights-box">
+      <h3><i class="fas fa-lightbulb"></i> Key Design Choices</h3>
       <div class="insights-grid">
-        <div class="insight-item">
-          <i class="fas fa-check-circle"></i>
-          <span><strong>Asymmetric LLM roles</strong> — small model for diversity, large model for synthesis</span>
-        </div>
-        <div class="insight-item">
-          <i class="fas fa-check-circle"></i>
-          <span><strong>Disagreement-driven acquisition</strong> — selects experiments that separate competing laws</span>
-        </div>
-        <div class="insight-item">
-          <i class="fas fa-check-circle"></i>
-          <span><strong>Bootstrap confidence gate</strong> — filters brittle hypotheses under adaptive data</span>
-        </div>
-        <div class="insight-item">
-          <i class="fas fa-check-circle"></i>
-          <span><strong>Representation-agnostic</strong> — handles equations, graphs, and other mechanism types</span>
-        </div>
+        <div class="insight-item"><i class="fas fa-check-circle"></i><span><strong>Asymmetric LLM roles</strong> — small model for diversity, large model for synthesis</span></div>
+        <div class="insight-item"><i class="fas fa-check-circle"></i><span><strong>Disagreement-driven acquisition</strong> — selects experiments that separate competing laws</span></div>
+        <div class="insight-item"><i class="fas fa-check-circle"></i><span><strong>Bootstrap confidence gate</strong> — filters brittle hypotheses under adaptive data</span></div>
+        <div class="insight-item"><i class="fas fa-check-circle"></i><span><strong>Representation-agnostic</strong> — handles equations, graphs, and open-ended mechanisms</span></div>
       </div>
     </div>
   </div>
@@ -195,57 +119,39 @@
 <!-- ── Benchmark ── -->
 <section id="benchmark" class="bg-alt">
   <div class="container">
-    <h2 class="section-title fade-in">ActiveSciBench</h2>
-    <p class="section-subtitle fade-in fade-in-delay-1">
-      A new benchmark suite for active, budget-constrained scientific discovery where the learner
-      must design experiments, identify relevant variables, and recover true mechanisms.
-    </p>
+    <h2 class="section-title">ActiveSciBench</h2>
+    <p class="section-subtitle">A new benchmark suite for active, budget-constrained scientific discovery where the learner must jointly design experiments, identify relevant variables, and recover true mechanisms.</p>
 
-    <div class="figure-wrap fade-in fade-in-delay-1">
-      <img src="static/images/activescibench.png" alt="ActiveSciBench overview showing Chem and GRN tasks" loading="lazy" />
+    <div class="figure-wrap">
+      <img src="static/images/activescibench.png" alt="ActiveSciBench overview: Chem and GRN tasks" loading="lazy" />
     </div>
-    <p class="figure-caption">
-      <strong>Figure 2.</strong> Overview of ActiveSciBench. <strong>(a)</strong> ActiveSciBench-Chem: symbolic enzyme rate law recovery with distractor variables and budget-limited oracle access. <strong>(b)</strong> ActiveSciBench-GRN: signed directed gene regulatory graph inference from perturbation-response experiments.
-    </p>
+    <p class="figure-caption"><strong>Figure 2.</strong> Overview of ActiveSciBench. <strong>(a)</strong> ActiveSciBench-Chem: symbolic enzyme rate law recovery with distractor variables and budget-limited oracle access. <strong>(b)</strong> ActiveSciBench-GRN: signed directed gene regulatory graph inference from perturbation-response experiments.</p>
 
     <div class="benchmark-grid">
-      <div class="benchmark-card fade-in">
+      <div class="benchmark-card">
         <span class="tag">Physics</span>
         <h3>NewtonBench</h3>
-        <p>
-          Symbolic equation recovery across 11 physics domains including gravity, magnetic force,
-          Fourier's law, Snell's law, radioactive decay, and harmonic oscillators.
-          Uses counterfactual, memorization-resistant law variants with interactive oracle probing.
-        </p>
+        <p>Symbolic equation recovery across 11 physics domains including gravity, magnetic force, Fourier's law, Snell's law, radioactive decay, and harmonic oscillators. Uses counterfactual, memorization-resistant law variants with interactive oracle probing.</p>
         <div class="benchmark-meta">
           <div class="meta-item"><i class="fas fa-layer-group"></i>&nbsp;<strong>11</strong>&nbsp;domains</div>
           <div class="meta-item"><i class="fas fa-calculator"></i>&nbsp;Budget B=20</div>
           <div class="meta-item"><i class="fas fa-bullseye"></i>&nbsp;Equation recovery</div>
         </div>
       </div>
-      <div class="benchmark-card fade-in fade-in-delay-1">
+      <div class="benchmark-card">
         <span class="tag">Chemistry</span>
         <h3>ActiveSciBench-Chem</h3>
-        <p>
-          Enzyme kinetics rate law discovery across 57 domains covering Michaelis-Menten kinetics,
-          competitive inhibition, substrate inhibition, Arrhenius temperature dependence, pH effects,
-          and bisubstrate catalysis. Designed with distractor variables and anti-alignment to defeat
-          classical Bayesian optimization.
-        </p>
+        <p>Enzyme kinetics rate law discovery across 57 domains covering Michaelis-Menten kinetics, competitive inhibition, substrate inhibition, Arrhenius temperature dependence, pH effects, and bisubstrate catalysis. Designed with distractor variables and anti-alignment to defeat classical Bayesian optimization.</p>
         <div class="benchmark-meta">
           <div class="meta-item"><i class="fas fa-layer-group"></i>&nbsp;<strong>57</strong>&nbsp;domains</div>
           <div class="meta-item"><i class="fas fa-calculator"></i>&nbsp;Budget B=60</div>
           <div class="meta-item"><i class="fas fa-flask"></i>&nbsp;Distractor variables</div>
         </div>
       </div>
-      <div class="benchmark-card fade-in fade-in-delay-2">
+      <div class="benchmark-card">
         <span class="tag">Biology</span>
         <h3>ActiveSciBench-GRN</h3>
-        <p>
-          Signed causal gene regulatory graph inference across 45 tasks. The learner must jointly
-          identify topology, sign, and effective dynamics from sparse perturbation-response data.
-          Motifs span feedforward loops, feedback, toggle circuits, and repression chains.
-        </p>
+        <p>Signed causal gene regulatory graph inference across 45 tasks. The learner must jointly identify topology, sign, and effective dynamics from sparse perturbation-response data. Motifs span feedforward loops, feedback, toggle circuits, and repression chains.</p>
         <div class="benchmark-meta">
           <div class="meta-item"><i class="fas fa-layer-group"></i>&nbsp;<strong>45</strong>&nbsp;tasks</div>
           <div class="meta-item"><i class="fas fa-calculator"></i>&nbsp;Budget B=20</div>
@@ -254,11 +160,9 @@
       </div>
     </div>
 
-    <h3 class="subsection-title" style="text-align:center;border:none;margin-top:56px;margin-bottom:4px;">Benchmark Comparison</h3>
-    <p style="text-align:center;font-size:13px;color:var(--text-muted);margin-bottom:20px;">
-      ActiveSciBench is the first suite requiring active exploration, interventional design, physical grounding, variable selection, and memorization-free evaluation simultaneously.
-    </p>
-    <div class="results-table-wrap fade-in">
+    <h3 class="subsection-title" style="text-align:center;border:none;margin-top:52px;margin-bottom:6px;">Benchmark Comparison</h3>
+    <p style="text-align:center;font-size:13px;color:var(--muted);margin-bottom:16px;">ActiveSciBench is the first suite requiring active exploration, interventional design, physical grounding, variable selection, and memorization-free evaluation simultaneously.</p>
+    <div class="results-table-wrap">
       <table class="results-table">
         <thead>
           <tr>
@@ -279,10 +183,8 @@
           <tr><td>GRN inference benchmarks</td><td style="text-align:center;">✗</td><td style="text-align:center;">✓</td><td style="text-align:center;">✓</td><td style="text-align:center;">✗</td><td style="text-align:center;">✓</td><td>GRN inference</td></tr>
           <tr class="ours">
             <td><strong>ActiveSciBench (Ours)</strong></td>
-            <td class="best" style="text-align:center;">✓</td>
-            <td class="best" style="text-align:center;">✓</td>
-            <td class="best" style="text-align:center;">✓</td>
-            <td class="best" style="text-align:center;">✓</td>
+            <td class="best" style="text-align:center;">✓</td><td class="best" style="text-align:center;">✓</td>
+            <td class="best" style="text-align:center;">✓</td><td class="best" style="text-align:center;">✓</td>
             <td class="best" style="text-align:center;">✓</td>
             <td><strong>Active mechanism discovery</strong></td>
           </tr>
@@ -295,16 +197,12 @@
 <!-- ── Results ── -->
 <section id="results">
   <div class="container">
-    <h2 class="section-title fade-in">Results</h2>
-    <p class="section-subtitle fade-in fade-in-delay-1">
-      LLM-AutoSciLab outperforms all baselines across three benchmarks, achieving state-of-the-art
-      symbolic accuracy and graph recovery with substantially fewer experiments.
-    </p>
+    <h2 class="section-title">Results</h2>
+    <p class="section-subtitle">LLM-AutoSciLab outperforms all baselines across three benchmarks, achieving state-of-the-art symbolic accuracy and graph recovery with substantially fewer experiments.</p>
 
-    <!-- NewtonBench -->
-    <h3 class="subsection-title fade-in">NewtonBench</h3>
-    <p style="font-size:13px;color:var(--text-muted);margin-bottom:0;">SA = Symbolic Accuracy (%), Ex. = Exact Accuracy (%), RMSLE = Root Mean Squared Log Error</p>
-    <div class="results-table-wrap fade-in">
+    <h3 class="subsection-title">NewtonBench</h3>
+    <p style="font-size:12.5px;color:var(--muted);margin-bottom:8px;">SA = Symbolic Accuracy (%), Ex. = Exact Accuracy (%), RMSLE = Root Mean Squared Log Error</p>
+    <div class="results-table-wrap">
       <table class="results-table">
         <thead>
           <tr>
@@ -339,10 +237,9 @@
       </table>
     </div>
 
-    <!-- ChemBench -->
-    <h3 class="subsection-title fade-in" style="margin-top:40px;">ActiveSciBench-Chem</h3>
-    <p style="font-size:13px;color:var(--text-muted);margin-bottom:0;">Simple (c0–c9), Composite (c10+), and Overall domains. Budget B=60.</p>
-    <div class="results-table-wrap fade-in">
+    <h3 class="subsection-title" style="margin-top:36px;">ActiveSciBench-Chem</h3>
+    <p style="font-size:12.5px;color:var(--muted);margin-bottom:8px;">Simple (c0–c9), Composite (c10+), and Overall domains. Budget B=60.</p>
+    <div class="results-table-wrap">
       <table class="results-table">
         <thead>
           <tr>
@@ -374,10 +271,9 @@
       </table>
     </div>
 
-    <!-- GRNBench -->
-    <h3 class="subsection-title fade-in" style="margin-top:40px;">ActiveSciBench-GRN</h3>
-    <p style="font-size:13px;color:var(--text-muted);margin-bottom:0;">F1 = Edge F1 (%), Ex. = Exact Graph Accuracy (%), Sign = Sign Accuracy (%). Budget B=20.</p>
-    <div class="results-table-wrap fade-in">
+    <h3 class="subsection-title" style="margin-top:36px;">ActiveSciBench-GRN</h3>
+    <p style="font-size:12.5px;color:var(--muted);margin-bottom:8px;">F1 = Edge F1 (%), Ex. = Exact Graph Accuracy (%), Sign = Sign Accuracy (%). Budget B=20.</p>
+    <div class="results-table-wrap">
       <table class="results-table">
         <thead>
           <tr>
@@ -419,88 +315,61 @@
 <!-- ── Analysis ── -->
 <section id="analysis" class="bg-alt">
   <div class="container">
-    <h2 class="section-title fade-in">Analysis</h2>
-    <p class="section-subtitle fade-in fade-in-delay-1">
-      Sample efficiency curves, ablation studies, and noise robustness experiments confirm the
-      importance of each component in LLM-AutoSciLab.
-    </p>
+    <h2 class="section-title">Analysis</h2>
+    <p class="section-subtitle">Sample efficiency curves, ablation studies, and noise robustness experiments confirm the contribution of each component.</p>
 
-    <h3 class="subsection-title fade-in">Sample Efficiency</h3>
-    <div class="figure-wrap fade-in fade-in-delay-1">
+    <h3 class="subsection-title">Sample Efficiency</h3>
+    <div class="figure-wrap">
       <img src="static/images/sample_efficiency.png" alt="Sample efficiency curves across NewtonBench, Chem, and GRN" loading="lazy" />
     </div>
-    <p class="figure-caption">
-      Hypothesis-guided experimentation is <strong>2–5× more sample-efficient</strong> than the
-      strongest competing baselines, reaching equivalent performance with a fraction of the oracle calls.
-    </p>
+    <p class="figure-caption">Hypothesis-guided experimentation is <strong>2–5× more sample-efficient</strong> than the strongest competing baselines, reaching equivalent performance with a fraction of the oracle calls.</p>
 
-    <h3 class="subsection-title fade-in" style="margin-top:56px;">Ablation Study</h3>
-    <div class="figure-wrap fade-in fade-in-delay-1">
+    <h3 class="subsection-title" style="margin-top:48px;">Ablation Study</h3>
+    <div class="figure-wrap">
       <img src="static/images/ablation.png" alt="Ablation study across three benchmarks" loading="lazy" />
     </div>
-    <p class="figure-caption">
-      Ablations across all three benchmarks confirm the necessity of each component: removing
-      hypothesis-conditioned acquisition, the bootstrap confidence gate, or memory each leads to
-      a significant drop in performance.
-    </p>
+    <p class="figure-caption">Removing hypothesis-conditioned acquisition, the bootstrap confidence gate, or memory each leads to a significant performance drop, confirming the necessity of each component.</p>
 
-    <h3 class="subsection-title fade-in" style="margin-top:56px;">Noise Robustness</h3>
-    <div class="noise-grid fade-in fade-in-delay-1">
+    <h3 class="subsection-title" style="margin-top:48px;">Noise Robustness</h3>
+    <div class="noise-grid">
       <div class="noise-item">
         <div class="figure-wrap" style="margin:0;">
           <img src="static/images/noise_newton.png" alt="NewtonBench noise robustness" loading="lazy" />
         </div>
-        <p class="figure-caption" style="margin-top:8px;font-weight:600;">NewtonBench</p>
+        <p class="figure-caption">NewtonBench</p>
       </div>
       <div class="noise-item">
         <div class="figure-wrap" style="margin:0;">
           <img src="static/images/noise_chem.png" alt="ActiveSciBench-Chem noise robustness" loading="lazy" />
         </div>
-        <p class="figure-caption" style="margin-top:8px;font-weight:600;">ActiveSciBench-Chem</p>
+        <p class="figure-caption">ActiveSciBench-Chem</p>
       </div>
       <div class="noise-item">
         <div class="figure-wrap" style="margin:0;">
           <img src="static/images/noise_grn.png" alt="ActiveSciBench-GRN noise robustness" loading="lazy" />
         </div>
-        <p class="figure-caption" style="margin-top:8px;font-weight:600;">ActiveSciBench-GRN</p>
+        <p class="figure-caption">ActiveSciBench-GRN</p>
       </div>
     </div>
-    <p class="figure-caption" style="margin-top:16px;">
-      LLM-AutoSciLab remains robust under increasing oracle noise across all three benchmarks,
-      substantially outperforming baselines even at high noise levels.
-    </p>
+    <p class="figure-caption" style="margin-top:12px;">LLM-AutoSciLab remains robust under increasing oracle noise, substantially outperforming baselines even at high noise levels.</p>
 
-    <h3 class="subsection-title fade-in" style="margin-top:56px;">Qualitative Results — GRN Case Study</h3>
-    <div class="figure-wrap fade-in fade-in-delay-1">
-      <img src="static/images/qual_grn.png" alt="Qualitative GRN case study: activation chain motif discovery" loading="lazy" />
+    <h3 class="subsection-title" style="margin-top:48px;">Qualitative Results — GRN Case Study</h3>
+    <div class="figure-wrap">
+      <img src="static/images/qual_grn.png" alt="Qualitative GRN case study: activation chain motif" loading="lazy" />
     </div>
-    <p class="figure-caption">
-      A qualitative case study on an activation chain GRN motif, showing the progression of
-      LLM-AutoSciLab's hypothesis refinement across budget iterations towards the correct signed causal graph.
-    </p>
+    <p class="figure-caption">A qualitative case study on an activation chain GRN motif, showing how LLM-AutoSciLab progressively refines its hypothesis towards the correct signed causal graph across budget iterations.</p>
   </div>
 </section>
 
 <!-- ── Footer ── -->
 <footer>
   <div class="container">
-    <p>
-      This work was done at
-      <a href="https://cs.vt.edu" target="_blank">Virginia Tech</a>
-      and
-      <a href="https://www.sandia.gov" target="_blank">Sandia National Laboratories</a>.
-    </p>
-    <p style="margin-top:8px;">
-      Website inspired by <a href="https://github.com/scientific-discovery/llema-project" target="_blank">LLEMA Project</a>.
-      &ensp;·&ensp;
-      <a href="https://github.com/Sanchit-404/LLMAutoSciLab" target="_blank">
-        <i class="fab fa-github"></i> GitHub
-      </a>
-    </p>
+    <p>This work was conducted at <a href="https://cs.vt.edu" target="_blank">Virginia Tech</a> and <a href="https://www.sandia.gov" target="_blank">Sandia National Laboratories</a>.</p>
+    <p style="margin-top:6px;"><a href="https://github.com/Sanchit-404/LLMAutoSciLab" target="_blank"><i class="fab fa-github"></i> GitHub</a></p>
   </div>
 </footer>
 
-<button class="scroll-top" id="scrollTop" aria-label="Scroll to top">↑</button>
-<script src="static/js/index.js?v=2"></script>
+<button class="scroll-top" id="scrollTop" aria-label="Back to top">↑</button>
+<script src="static/js/index.js?v=3"></script>
 </body>
 </html>
